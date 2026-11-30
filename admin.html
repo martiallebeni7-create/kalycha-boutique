@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administration – Kalycha Boutique</title>
+<style>
+:root{--wine:#6d0f45;--wine2:#8d1758;--rose:#f8eaf1;--gold:#d6b36a;--ink:#291b25;--muted:#8b7d86;--line:#f0e7ec;--bg:#f7f5f7;--white:#fff;--green:#18865b;--shadow:0 8px 28px #3213260b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+#login{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 80% 15%,#f6dce9,transparent 30%),linear-gradient(135deg,#fff8fb,#f6e8ef)}
+.login-card{background:#fff;width:min(420px,100%);padding:30px;border-radius:22px;box-shadow:0 18px 60px #6d0f4520}
+.brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,var(--wine),#a52a68);color:white;font:700 20px Georgia;box-shadow:0 6px 16px #6d0f4533}
+.login-card h1{font:700 25px Georgia;color:var(--wine);margin:18px 0 5px}
+.sub{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px}
+.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#66515f}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #e8dce3;border-radius:11px;background:#fff;outline:none;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:#b86b93;box-shadow:0 0 0 3px #6d0f4510}
+.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:700;background:var(--wine);color:white;transition:.18s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn.block{width:100%;margin-top:8px}.btn.light{background:#f7eaf1;color:var(--wine)}.btn.gray{background:#f0edf0;color:#5f5360}.btn.red{background:#fff0f0;color:#c32d45}.btn.small{padding:8px 11px;font-size:12px;border-radius:9px}
+#app{display:none;min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:linear-gradient(180deg,#3d0929,#5b0d3b 55%,#390822);padding:23px 16px;color:#fff;display:flex;flex-direction:column;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 28px;border-bottom:1px solid #ffffff20}
+.brand .brand-mark{background:#ffffff18;border:1px solid #d6b36a;color:#f7dfac;box-shadow:none}
+.brand strong{display:block;font:700 18px Georgia}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#e8cbd9;margin-top:4px}
+.nav-label{font-size:9px;letter-spacing:1.7px;color:#c99fb6;margin:24px 10px 9px}
+.nav{display:grid;gap:5px}
+.nav button{width:100%;text-align:left;border:0;background:transparent;color:#e8d4df;padding:12px 13px;border-radius:10px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:11px}
+.nav button span{width:19px;text-align:center;font-size:16px}
+.nav button.active,.nav button:hover{background:#ffffff19;color:#fff}
+.nav button.active{box-shadow:inset 3px 0 var(--gold)}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff20;padding:17px 8px 0}
+.admin-chip{display:flex;align-items:center;gap:10px;font-size:12px;color:#f4e6ed}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#d9b76e;color:#4a2a0d;font-weight:800}
+.sidebar-bottom button{margin-top:14px;width:100%;text-align:left;background:#ffffff14;color:#fff;border:0;padding:10px;border-radius:9px}
+.main{margin-left:245px;padding:28px 32px 45px;max-width:1600px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:var(--wine2);font-weight:800;margin-bottom:5px}
+h1.page-title{font:700 26px Georgia;color:#301b2a}
+.top-right{display:flex;align-items:center;gap:10px}
+.date-pill{background:white;border:1px solid var(--line);padding:10px 13px;border-radius:10px;color:#766875;font-size:12px}
+.content-section{display:none}.content-section.active{display:block}
+.welcome{background:linear-gradient(110deg,#4b0a32,#7b124d 68%,#a32a69);color:#fff;border-radius:19px;padding:24px 27px;position:relative;overflow:hidden;margin-bottom:21px;box-shadow:0 12px 28px #6d0f4524}
+.welcome:after{content:"K";position:absolute;right:35px;top:-50px;font:italic 210px Georgia;color:#ffffff0c;pointer-events:none}
+.welcome h2{font:700 23px Georgia;margin-bottom:7px;position:relative;z-index:1}
+.welcome p{font-size:12px;color:#f2dce8;max-width:510px;line-height:1.7;position:relative;z-index:1}
+.welcome .welcome-btn{margin-top:15px;background:#e0c17b;color:#45260d;border:0;padding:10px 14px;border-radius:9px;font-size:12px;font-weight:800;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow)}
+.stat-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.stat-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#f9eaf1;font-size:17px}
+.stat small{font-size:11px;color:var(--muted)}
+.stat strong{display:block;font:700 25px Georgia;color:#3a2031;margin-top:4px}
+.stat .hint{font-size:10px;color:#a0919b;margin-top:5px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
+.panel-head h3{font:700 16px Georgia;color:#3c2032}.panel-head p{font-size:11px;color:var(--muted);margin-top:4px}
+.panel-head .btn{white-space:nowrap}
+.bar-list{display:grid;gap:16px}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}
+.bar-label span:last-child{font-weight:800;color:var(--wine)}
+.bar-track{height:9px;background:#f5edf1;border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#6d0f45,#c15a8b)}
+.category-visual{display:flex;align-items:center;gap:20px}
+.donut{width:126px;height:126px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--wine) 0 50%,#d9b76e 50% 100%);position:relative}
+.donut:before{content:"";position:absolute;inset:15px;background:#fff;border-radius:50%}
+.donut-center{position:relative;text-align:center}.donut-center strong{display:block;font:700 23px Georgia}.donut-center small{font-size:9px;color:var(--muted)}
+.legend{display:grid;gap:12px;font-size:12px}.legend div{display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.wine{background:var(--wine)}.dot.gold{background:#d9b76e}
+.product-list{display:grid;gap:0}
+.product-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.product-row:last-child{border-bottom:0}
+.product-row img,.product-placeholder{width:48px;height:48px;object-fit:contain;border-radius:10px;background:#faf4f7;display:grid;place-items:center}
+.product-row strong{display:block;font-size:12px;overflow-wrap:anywhere}.product-row small{font-size:10px;color:var(--muted)}
+.product-price{font-size:11px;font-weight:800;color:var(--wine);white-space:nowrap}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:15px;flex-wrap:wrap}
+.toolbar input{max-width:330px}.toolbar select{max-width:180px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
+.form-grid .wide{grid-column:1/-1}
+#prev{max-width:130px;max-height:130px;object-fit:contain;border-radius:12px;border:1px solid var(--line);padding:5px;display:none;margin-top:8px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:540px}
+th{text-align:left;font-size:10px;color:#958693;text-transform:uppercase;letter-spacing:.7px;padding:11px;border-bottom:1px solid var(--line)}
+td{padding:12px 11px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}
+td .item{display:flex;align-items:center;gap:10px;font-weight:700}
+td .item img,td .item .product-placeholder{width:40px;height:40px;object-fit:contain;border-radius:8px;background:#faf4f7}
+.actions{display:flex;gap:5px;justify-content:flex-end}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}
+.note{font-size:11px;color:var(--muted);line-height:1.6}
+.section-title{font:700 18px Georgia;margin-bottom:5px}.section-desc{font-size:12px;color:var(--muted);margin-bottom:18px}
+.toast{position:fixed;right:22px;bottom:22px;background:#2f1b29;color:white;padding:12px 16px;border-radius:11px;font-size:12px;box-shadow:0 10px 30px #0002;z-index:30;display:none}
+.mobile-head{display:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .sidebar{width:100%;height:auto;inset:0 0 auto;padding:10px 13px;display:block}
+ .brand{padding:0 3px 10px;border:0}.brand-mark{width:36px;height:36px;border-radius:11px;font-size:16px}
+ .brand strong{font-size:15px}.brand small{font-size:8px}
+ .nav-label,.sidebar-bottom{display:none}
+ .nav{display:flex;overflow-x:auto;gap:5px;padding:4px 0 1px}
+ .nav button{width:auto;white-space:nowrap;padding:8px 10px;font-size:11px;gap:6px}
+ .nav button span{font-size:13px;width:auto}
+ .main{margin:104px 0 0;padding:18px 13px 35px}
+ .topbar{margin-bottom:18px;align-items:flex-start}.top-right{display:none}
+ h1.page-title{font-size:22px}
+ .welcome{padding:20px;border-radius:15px}.welcome h2{font-size:20px}
+ .welcome:after{right:0;font-size:160px}
+ .stats{gap:9px}.stat{padding:13px;border-radius:12px}.stat strong{font-size:21px}
+ .stat-icon{width:31px;height:31px;font-size:15px}
+ .panel{padding:14px;border-radius:13px}
+ .category-visual{gap:12px}.donut{width:105px;height:105px}
+ .form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}
+ .toolbar input{max-width:none;flex:1;min-width:150px}
+}
+
+.order-admin-card{border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;background:#fff}
+.order-admin-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.order-admin-id{font:700 15px Georgia;color:var(--wine)}
+.order-admin-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.order-admin-total{font-weight:800;color:var(--wine);font-size:14px;white-space:nowrap}
+.order-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.order-admin-info{background:#fcf8fa;border-radius:10px;padding:11px;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.order-admin-info b{color:#513246}
+.order-admin-items{font-size:12px;line-height:1.8;margin-top:10px;color:#574653}
+.order-admin-actions{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.order-admin-actions select{max-width:280px;flex:1}
+.order-status{display:inline-block;padding:5px 9px;border-radius:30px;background:#fff1cf;color:#76520d;font-size:10px;font-weight:800}
+@media(max-width:680px){.order-admin-grid{grid-template-columns:1fr}.order-admin-actions select{max-width:none;min-width:100%}}
+
+</style>
+</head>
+<body>
+
+<div id="login">
+ <div class="login-card">
+  <div class="brand-mark">K</div>
+  <h1>Kalycha Boutique</h1>
+  <p class="sub">Espace d'administration sécurisé. Connectez-vous pour gérer votre boutique.</p>
+  <div class="field"><label for="em">Adresse e-mail</label><input id="em" type="email" placeholder="Email administrateur" autocomplete="username"></div>
+  <div class="field"><label for="pw">Mot de passe</label><input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password"></div>
+  <button class="btn block" onclick="entrer()">Se connecter</button>
+ </div>
+</div>
+
+<div id="app">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-mark">K</div><div><strong>Kalycha Boutique</strong><small>ADMINISTRATION</small></div></div>
+  <div class="nav-label">MENU PRINCIPAL</div>
+  <nav class="nav">
+   <button class="active" data-tab="dashboard" onclick="tab('dashboard',this)"><span>▦</span>Vue d'ensemble</button>
+   <button data-tab="products" onclick="tab('products',this)"><span>◇</span>Produits</button>
+   <button data-tab="orders" onclick="tab('orders',this)"><span>▣</span>Commandes <b id="orderBadge" style="margin-left:auto;background:#d9b76e;color:#45260d;padding:2px 7px;border-radius:20px;font-size:10px">0</b></button>
+   <button data-tab="analytics" onclick="tab('analytics',this)"><span>▥</span>Statistiques</button>
+  </nav>
+  <div class="sidebar-bottom">
+   <div class="admin-chip"><div class="avatar">K</div><div><b>Administrateur</b><br><small>Compte sécurisé</small></div></div>
+   <button onclick="sortir()">↪ &nbsp; Se déconnecter</button>
+  </div>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div><div class="eyebrow">Kalycha Boutique / Administration</div><h1 class="page-title" id="pageTitle">Vue d'ensemble</h1></div>
+   <div class="top-right"><div class="date-pill" id="dateNow"></div><button class="btn small" onclick="sortir()">Déconnexion</button></div>
+  </header>
+
+  <section id="dashboard" class="content-section active">
+   <div class="welcome"><h2>Bienvenue dans votre espace boutique ✨</h2><p>Gérez votre catalogue, suivez vos produits et gardez un œil sur l'activité de Kalycha Boutique depuis un seul endroit.</p><button class="welcome-btn" onclick="tab('products',document.querySelector('[data-tab=products]'));nouveau()">＋ Ajouter un produit</button></div>
+   <div class="stats">
+    <div class="stat"><div class="stat-head"><small>Produits au catalogue</small><span class="stat-icon">📦</span></div><strong id="sTotal">0</strong><div class="hint">Articles enregistrés</div></div>
+    <div class="stat"><div class="stat-head"><small>Parfums</small><span class="stat-icon">🧴</span></div><strong id="sParfum">0</strong><div class="hint">Dans votre catalogue</div></div>
+    <div class="stat"><div class="stat-head"><small>Montres</small><span class="stat-icon">⌚</span></div><strong id="sMontre">0</strong><div class="hint">Dans votre catalogue</div></div>
+    <div class="stat"><div class="stat-head"><small>Valeur du catalogue</small><span class="stat-icon">💰</span></div><strong id="sValue">0</strong><div class="hint">Somme des prix affichés</div></div>
+   </div>
+   <div class="dashboard-grid">
+    <div class="panel"><div class="panel-head"><div><h3>Répartition du catalogue</h3><p>Nombre de produits par catégorie</p></div></div><div class="bar-list" id="categoryBars"></div></div>
+    <div class="panel"><div class="panel-head"><div><h3>Catégories</h3><p>Vue rapide de votre sélection</p></div></div><div class="category-visual"><div class="donut" id="donut"><div class="donut-center"><strong id="donutTotal">0</strong><small>produits</small></div></div><div class="legend"><div><i class="dot wine"></i> Parfums <b id="legendParfum">0</b></div><div><i class="dot gold"></i> Montres <b id="legendMontre">0</b></div></div></div></div>
+   </div>
+   <div class="panel"><div class="panel-head"><div><h3>Produits récemment ajoutés</h3><p>Les derniers articles de votre catalogue</p></div><button class="btn light small" onclick="tab('products',document.querySelector('[data-tab=products]'))">Voir les produits →</button></div><div id="recentProducts" class="product-list"><div class="empty">Chargement…</div></div></div>
+   <p class="note">Les statistiques affichées ici concernent le catalogue de produits. Les ventes, commandes et clients ne sont pas encore reliés à une base de données dans votre code actuel.</p>
+  </section>
+
+  <section id="products" class="content-section">
+   <div class="panel">
+    <div class="panel-head"><div><h3 id="ft">Ajouter un produit</h3><p>Renseignez les informations de votre article</p></div><button class="btn gray small" onclick="vider()">＋ Nouveau</button></div>
+    <div class="form-grid">
+     <div class="field"><label for="nom">Nom du produit *</label><input id="nom" placeholder="Ex : Bleu de Chanel"></div>
+     <div class="field"><label for="cat">Catégorie</label><select id="cat"><option value="parfum">Parfum</option><option value="montre">Montre</option></select></div>
+     <div class="field"><label for="prix">Prix en FCFA *</label><input id="prix" type="number" min="1" placeholder="Ex : 79900"></div>
+     <div class="field"><label for="detail">Détail</label><input id="detail" placeholder="Ex : 100 ml"></div>
+     <div class="field wide"><label for="desc">Description</label><textarea id="desc" rows="3" placeholder="Description du produit…"></textarea></div>
+     <div class="field wide"><label for="file">Photo du produit</label><input id="file" type="file" accept="image/*" onchange="photo(this)"><img id="prev" alt="Aperçu du produit"><p class="note">Choisissez une image claire de votre produit. Elle sera redimensionnée avant l'enregistrement.</p></div>
+    </div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:9px"><button class="btn" style="flex:1" onclick="enregistrer()">Enregistrer le produit</button><button class="btn gray" onclick="vider()">Annuler</button></div>
+   </div>
+   <div class="panel">
+    <div class="panel-head"><div><h3>Mon catalogue</h3><p id="productCount">Gestion de tous vos produits</p></div></div>
+    <div class="toolbar"><input id="searchProducts" placeholder="Rechercher un produit…" oninput="renderProducts()"><select id="filterCat" onchange="renderProducts()"><option value="">Toutes les catégories</option><option value="parfum">Parfums</option><option value="montre">Montres</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Produit</th><th>Catégorie</th><th>Prix</th><th style="text-align:right">Actions</th></tr></thead><tbody id="liste"><tr><td colspan="4" class="empty">Chargement…</td></tr></tbody></table></div>
+   </div>
+  </section>
+
+
+  <section id="orders" class="content-section">
+   <div class="stats">
+    <div class="stat"><div class="stat-head"><small>Total commandes</small><span class="stat-icon">🛍️</span></div><strong id="oTotal">0</strong><div class="hint">Toutes les commandes reçues</div></div>
+    <div class="stat"><div class="stat-head"><small>À confirmer</small><span class="stat-icon">⏳</span></div><strong id="oPending">0</strong><div class="hint">En attente de traitement</div></div>
+    <div class="stat"><div class="stat-head"><small>En préparation</small><span class="stat-icon">📦</span></div><strong id="oPreparing">0</strong><div class="hint">Commandes en cours</div></div>
+    <div class="stat"><div class="stat-head"><small>Livrées</small><span class="stat-icon">✅</span></div><strong id="oDelivered">0</strong><div class="hint">Commandes terminées</div></div>
+   </div>
+   <div class="panel">
+    <div class="panel-head"><div><h3>Gestion des commandes</h3><p>Consultez les achats des clients et mettez leur statut à jour.</p></div><button class="btn light small" onclick="loadOrders()">↻ Actualiser</button></div>
+    <div class="toolbar"><input id="searchOrders" placeholder="Rechercher nom, téléphone, numéro…" oninput="renderOrders()"><select id="filterStatus" onchange="renderOrders()"><option value="">Tous les statuts</option><option>Reçue – en attente de confirmation</option><option>Confirmée</option><option>En préparation</option><option>Expédiée</option><option>Livrée</option><option>Annulée</option></select></div>
+    <div id="ordersList"><div class="empty">Chargement des commandes…</div></div>
+   </div>
+  </section>
+  
+  <section id="analytics" class="content-section">
+   <div class="panel"><h2 class="section-title">Statistiques du catalogue</h2><p class="section-desc">Un aperçu calculé à partir des produits enregistrés dans Firebase.</p><div class="stats" style="margin-bottom:0"><div class="stat"><small>Total produits</small><strong id="aTotal">0</strong></div><div class="stat"><small>Parfums</small><strong id="aParfum">0</strong></div><div class="stat"><small>Montres</small><strong id="aMontre">0</strong></div><div class="stat"><small>Prix moyen</small><strong id="aAverage">0</strong></div></div></div>
+   <div class="panel"><div class="panel-head"><div><h3>Répartition par catégorie</h3><p>Comparaison des parfums et des montres</p></div></div><div id="analyticsBars" class="bar-list"></div></div>
+   <p class="note">Pour afficher un chiffre d'affaires réel, les commandes et paiements devront d'abord être enregistrés dans Firestore. Aucun chiffre de vente n'est inventé ici.</p>
+  </section>
+ </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getFirestore,collection,onSnapshot,addDoc,setDoc,doc,deleteDoc,updateDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyArxIPhATZ07BYUbqPOCvjHcTx8vtzeTYs",
+  authDomain: "sangare-kadi-boutique.firebaseapp.com",
+  projectId: "sangare-kadi-boutique",
+  storageBucket: "sangare-kadi-boutique.firebasestorage.app",
+  messagingSenderId: "68088067288",
+  appId: "1:68088067288:web:d0fa4b8d3d4498765793ad",
+  measurementId: "G-47TEVZEKKE"
+};
+
+const app = initializeApp(firebaseConfig);
+const db=getFirestore(app),auth=getAuth(app),$=s=>document.querySelector(s);
+let prods=[],orders=[],edit=null,img="",unsubscribe=null,unsubscribeOrders=null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>Number(n||0).toLocaleString("fr-FR")+" FCFA";
+function notify(s){const t=$("#toast");t.textContent=s;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2600)}
+$("#dateNow").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+window.entrer=async()=>{try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(e){alert("Connexion impossible : vérifiez votre e-mail et votre mot de passe.")}};
+window.sortir=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{
+ $("#login").style.display=u?"none":"grid";$("#app").style.display=u?"block":"none";
+ if(u){
+ notify("Compte connecté : " + u.email);$("#pw").value="";
+  if(!unsubscribe)unsubscribe=onSnapshot(collection(db,"produits"),s=>{prods=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>{console.error(e);notify("Erreur de lecture Firebase : "+e.message)});
+  if(!unsubscribeOrders)unsubscribeOrders=onSnapshot(collection(db,"commandes"),s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));orders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderOrders();renderOrderStats()},e=>{console.error("Commandes Firebase:",e);$("#ordersList").innerHTML='<div class="empty">Impossible de lire les commandes. Vérifiez les règles Firestore pour l’administrateur.</div>';notify("Erreur Firebase : " + e.code)});
+ } else {
+  if(unsubscribe){unsubscribe();unsubscribe=null}
+  if(unsubscribeOrders){unsubscribeOrders();unsubscribeOrders=null}
+ }
+});
+window.tab=(name,btn)=>{document.querySelectorAll(".content-section").forEach(x=>x.classList.toggle("active",x.id===name));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===btn));$("#pageTitle").textContent=({dashboard:"Vue d'ensemble",products:"Gestion des produits",orders:"Gestion des commandes",analytics:"Statistiques"})[name]||"Administration";window.scrollTo({top:0,behavior:"smooth"})};
+function counts(){let parfum=prods.filter(p=>String(p.cat||"").toLowerCase().includes("parfum")).length,montre=prods.filter(p=>String(p.cat||"").toLowerCase().includes("montre")).length;return{parfum,montre,total:prods.length}}
+function renderAll(){renderStats();renderProducts();renderRecent();renderBars()}
+function renderStats(){const c=counts(),sum=prods.reduce((a,p)=>a+(Number(p.prix)||0),0),avg=prods.length?sum/prods.length:0;
+ $("#sTotal").textContent=c.total;$("#sParfum").textContent=c.parfum;$("#sMontre").textContent=c.montre;$("#sValue").textContent=money(sum);$("#donutTotal").textContent=c.total;$("#legendParfum").textContent=c.parfum;$("#legendMontre").textContent=c.montre;
+ const pct=c.total?c.parfum/c.total*100:50;$("#donut").style.background=`conic-gradient(var(--wine) 0 ${pct}%,#d9b76e ${pct}% 100%)`;
+ $("#aTotal").textContent=c.total;$("#aParfum").textContent=c.parfum;$("#aMontre").textContent=c.montre;$("#aAverage").textContent=money(avg)}
+function barMarkup(c){const total=c.parfum+c.montre||1;return `<div><div class="bar-label"><span>🧴 Parfums</span><span>${c.parfum} produit(s)</span></div><div class="bar-track"><div class="bar-fill" style="width:${c.parfum/total*100}%"></div></div></div><div><div class="bar-label"><span>⌚ Montres</span><span>${c.montre} produit(s)</span></div><div class="bar-track"><div class="bar-fill" style="width:${c.montre/total*100}%;background:linear-gradient(90deg,#c6a04e,#ead69b)"></div></div></div>`}
+function renderBars(){const c=counts();$("#categoryBars").innerHTML=barMarkup(c);$("#analyticsBars").innerHTML=barMarkup(c)}
+function productImage(p){return p.photo?`<img src="${esc(p.photo)}" alt="">`:`<div class="product-placeholder">${String(p.cat).includes("montre")?"⌚":"🧴"}</div>`}
+function renderRecent(){const arr=[...prods].slice(-5).reverse();$("#recentProducts").innerHTML=arr.length?arr.map(p=>`<div class="product-row">${productImage(p)}<div><strong>${esc(p.nom)}</strong><small>${esc(p.cat||"Sans catégorie")} · ${esc(p.detail||"")}</small></div><span class="product-price">${money(p.prix)}</span></div>`).join(""):'<div class="empty">Aucun produit pour le moment.</div>'}
+window.renderProducts=()=>{const q=$("#searchProducts").value.trim().toLowerCase(),cat=$("#filterCat").value;const arr=prods.filter(p=>(!cat||p.cat===cat)&&(!q||[p.nom,p.detail,p.desc,p.cat].join(" ").toLowerCase().includes(q)));$("#productCount").textContent=arr.length+" produit(s) affiché(s) · "+prods.length+" au total";
+ $("#liste").innerHTML=arr.length?arr.map(p=>`<tr><td><div class="item">${productImage(p)}<span>${esc(p.nom)}</span></div></td><td>${esc(p.cat||"—")}</td><td><b>${money(p.prix)}</b></td><td><div class="actions"><button class="btn light small" onclick="modif('${esc(p.id)}')">Modifier</button><button class="btn red small" onclick="suppr('${esc(p.id)}')">Supprimer</button></div></td></tr>`).join(""):'<tr><td colspan="4" class="empty">Aucun produit trouvé.</td></tr>'};
+window.photo=inp=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const im=new Image();im.onload=()=>{const k=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);img=c.toDataURL("image/jpeg",.75);$("#prev").src=img;$("#prev").style.display="block"};im.src=e.target.result};r.readAsDataURL(f)};
+window.enregistrer=async()=>{const nom=$("#nom").value.trim(),prix=Number($("#prix").value);if(!nom||!prix||prix<1){alert("Le nom et un prix valide sont obligatoires.");return}const d={nom,prix,cat:$("#cat").value,detail:$("#detail").value.trim(),desc:$("#desc").value.trim(),photo:img};try{if(edit)await setDoc(doc(db,"produits",edit),d);else await addDoc(collection(db,"produits"),d);vider();notify("Produit enregistré avec succès ✓")}catch(e){alert("Erreur : "+e.message)}};
+window.modif=id=>{const p=prods.find(x=>x.id===id);if(!p)return;edit=id;img=p.photo||"";$("#nom").value=p.nom||"";$("#cat").value=p.cat||"parfum";$("#prix").value=p.prix||"";$("#detail").value=p.detail||"";$("#desc").value=p.desc||"";$("#prev").src=img;$("#prev").style.display=img?"block":"none";$("#ft").textContent="Modifier le produit";tab("products",document.querySelector('[data-tab="products"]'));$("#nom").focus()};
+
+const ORDER_STATUSES=["Reçue – en attente de confirmation","Confirmée","En préparation","Expédiée","Livrée","Annulée"];
+function orderDate(v){try{return v?.toDate?v.toDate().toLocaleString("fr-FR"):"Date non disponible"}catch{return "Date non disponible"}}
+function renderOrderStats(){
+ const count=s=>orders.filter(o=>(o.status||ORDER_STATUSES[0])===s).length;
+ $("#oTotal").textContent=orders.length;
+ $("#oPending").textContent=count(ORDER_STATUSES[0]);
+ $("#oPreparing").textContent=count("En préparation");
+ $("#oDelivered").textContent=count("Livrée");
+ $("#orderBadge").textContent=count(ORDER_STATUSES[0]);
+}
+window.renderOrders=()=>{
+ const q=($("#searchOrders")?.value||"").trim().toLowerCase(),status=$("#filterStatus")?.value||"";
+ const list=orders.filter(o=>{
+  const hay=[o.id,o.customerName,o.customerEmail,o.phone,o.city].join(" ").toLowerCase();
+  return (!q||hay.includes(q))&&(!status||(o.status||ORDER_STATUSES[0])===status);
+ });
+ if(!list.length){$("#ordersList").innerHTML='<div class="empty">Aucune commande ne correspond à cette recherche.</div>';return}
+ $("#ordersList").innerHTML=list.map(o=>{
+  const statusNow=o.status||ORDER_STATUSES[0];
+  const items=Array.isArray(o.items)?o.items.map(i=>`<div>• ${esc(i.name||"Article")} × ${Number(i.quantity)||1} — ${money(i.lineTotal??((Number(i.unitPrice)||0)*(Number(i.quantity)||1)))}</div>`).join(""):"";
+  const options=ORDER_STATUSES.map(s=>`<option value="${esc(s)}" ${s===statusNow?"selected":""}>${esc(s)}</option>`).join("");
+  return `<article class="order-admin-card">
+   <div class="order-admin-top"><div><div class="order-admin-id">Commande #${esc(o.id.slice(-8).toUpperCase())}</div><div class="order-admin-sub">${esc(orderDate(o.createdAt))} · ${esc(o.customerEmail||"Client")}</div></div><div class="order-admin-total">${money(o.total)}</div></div>
+   <div class="order-admin-grid">
+    <div class="order-admin-info"><b>Client</b><br>${esc(o.customerName||"Non renseigné")}<br>☎ ${esc(o.phone||"—")}<br>📍 ${esc(o.city||"—")}<br>${esc(o.address||"")}</div>
+    <div class="order-admin-info"><b>Commande</b><br>Paiement : ${esc(o.payment||"À préciser")}<br><span class="order-status">${esc(statusNow)}</span><div class="order-admin-items">${items}</div></div>
+   </div>
+   <div class="order-admin-actions"><select id="status-${esc(o.id)}">${options}</select><button class="btn small" onclick="updateOrderStatus('${esc(o.id)}')">Enregistrer le statut</button></div>
+  </article>`;
+ }).join("");
+};
+window.updateOrderStatus=async id=>{
+ const select=document.getElementById("status-"+id);if(!select)return;
+ try{await updateDoc(doc(db,"commandes",id),{status:select.value});notify("Statut de la commande mis à jour ✓")}
+ catch(e){console.error(e);alert("Impossible de modifier le statut. Vérifiez les règles Firestore : "+e.message)}
+};
+window.loadOrders=()=>{renderOrders();renderOrderStats();notify("Liste des commandes actualisée")};
+window.suppr=async id=>{if(confirm("Supprimer définitivement ce produit ?"))try{await deleteDoc(doc(db,"produits",id));notify("Produit supprimé")}catch(e){alert("Erreur : "+e.message)}};
+window.vider=()=>{edit=null;img="";for(const i of ["nom","prix","detail","desc","file"])$("#"+i).value="";$("#cat").value="parfum";$("#prev").src="";$("#prev").style.display="none";$("#ft").textContent="Ajouter un produit"};
+window.nouveau=()=>{vider();$("#nom").focus()};
+</script>
+</body></html>

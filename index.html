@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d0f45">
+<title>Kalycha Boutique | Parfums & Montres</title>
+<style>
+:root{--b:#6d0f45;--r:#c2185b;--or:#d4a72c;--bg:#fff7fa;--ink:#321326;--muted:#806b78;--line:#f0dce6}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,select{font:inherit}button{cursor:pointer;border:0}a{text-decoration:none;color:inherit}
+.top{background:var(--b);color:#fff;text-align:center;padding:8px;font-size:12px}
+header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(12px);box-shadow:0 2px 12px #0001}
+.nav{max-width:1200px;margin:auto;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px}.mark{width:42px;height:42px;border:3px double var(--b);border-radius:12px;display:grid;place-items:center;color:var(--b);font:700 21px Georgia}
+.logo h1{font:700 19px Georgia;color:var(--b)}.logo small{font-size:10px;letter-spacing:1px;color:var(--r)}
+.links{display:flex;gap:20px;font-size:13px;font-weight:700;color:#68495b}.links a:hover{color:var(--r)}
+.cartbtn,.primary,.full{background:linear-gradient(110deg,var(--b),var(--r));color:white;padding:11px 17px;border-radius:30px;font-weight:800}
+.hero{width:92%;max-width:1200px;margin:22px auto 25px;padding:clamp(35px,7vw,75px) 6%;border-radius:26px;color:white;background:radial-gradient(circle at 90% 10%,#e85a94,transparent 28%),radial-gradient(circle at 5% 100%,#a42a68,transparent 35%),linear-gradient(125deg,#4e0b32,#8d1554 55%,#c2185b);box-shadow:0 18px 40px #6d0f4528;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff35;border-radius:50%;right:-100px;bottom:-190px;box-shadow:0 0 0 25px #ffffff09,0 0 0 55px #ffffff09}
+.hero-in{position:relative;z-index:1;max-width:680px}.tag{display:inline-block;border:1px solid #ffffff70;background:#ffffff18;padding:7px 13px;border-radius:30px;font-size:10px;letter-spacing:1.5px;font-weight:800}
+.hero h2{font:700 clamp(35px,7vw,62px)/1.08 Georgia;margin:18px 0 13px}.hero h2 em{color:#ffe19a}.hero p{max-width:550px;color:#ffedf5;font-size:15px;line-height:1.8;margin-bottom:23px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.hero .primary{background:#fff;color:var(--b)}.secondary{border:1px solid #ffffff85;color:white;padding:11px 18px;border-radius:30px;font-weight:700}
+.trust{max-width:1100px;margin:0 auto 35px;padding:0 4%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.trust div{background:white;border:1px solid var(--line);border-radius:15px;padding:14px 8px;text-align:center;color:var(--b);font-size:12px;font-weight:800;box-shadow:0 8px 25px #6d0f450c}
+.trust span{display:block;font-size:23px;margin-bottom:4px}
+.section{max-width:1200px;margin:38px auto;padding:0 4%}.kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:var(--r);font-weight:900}
+h2.title{font:700 clamp(23px,4vw,32px) Georgia;color:var(--b)}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}
+.toolbar{display:grid;grid-template-columns:1fr 200px;gap:10px;margin:18px 0}.search{position:relative}.search span{position:absolute;left:13px;top:10px}
+.search input,.toolbar select,.modal-input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:white;outline:none;color:var(--ink)}
+.search input{padding-left:39px}.search input:focus,.toolbar select:focus,.modal-input:focus{border-color:var(--r);box-shadow:0 0 0 3px #c2185b14}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 13px}.filter{white-space:nowrap;background:white;border:1px solid var(--line);color:var(--b);border-radius:25px;padding:9px 15px;font-size:12px;font-weight:800}.filter.active{background:var(--b);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:15px}
+.card{background:white;border:1px solid #f2e3ea;border-radius:17px;padding:10px;box-shadow:0 5px 20px #6d0f450b;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #6d0f4517}
+.media{position:relative;overflow:hidden;border-radius:12px;background:#fbf3f7}.media img,.placeholder{display:grid;width:100%;height:170px;object-fit:contain;background:#fbf3f7}.placeholder{place-items:center;font-size:50px;color:#bd8da5}
+.badge{position:absolute;top:8px;left:8px;background:#f4d77f;color:#432900;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:900}
+.card h3{font-size:13px;margin:10px 2px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.detail{font-size:11px;color:var(--muted);min-height:17px}
+.prices{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin-top:7px}.price{font-size:16px;font-weight:900;color:var(--b)}.old{text-decoration:line-through;color:#a99aa2;font-size:11px}
+.actions{display:grid;grid-template-columns:1fr 40px;gap:7px;margin-top:10px}.view{background:var(--b);color:white;border-radius:25px;padding:9px 5px;font-size:11px;font-weight:800}.add{background:#f9e7ef;color:var(--b);border-radius:50%;font-size:20px;font-weight:900}
+.empty{grid-column:1/-1;background:white;border:1px dashed #e5bfd0;padding:22px;border-radius:14px;color:var(--muted);text-align:center;font-size:13px}
+.panel{background:linear-gradient(110deg,#fff0f6,#fff);border:1px solid #f2d5e2;border-radius:18px;padding:19px;margin-top:20px}.panel h3{font:700 21px Georgia;color:var(--b)}.panel p{font-size:12px;color:var(--muted)}
+.reviews,.faq{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.review,.faq article{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.stars{color:#d49b18}.review p,.faq p{font-size:12px;color:var(--muted);margin:7px 0}.review strong,.faq h3{font-size:12px;color:var(--b)}
+footer{background:#3d0928;color:#fbeaf2;text-align:center;padding:35px 5% 90px;margin-top:45px}footer strong{display:block;font:700 24px Georgia;margin-bottom:6px}footer p{font-size:12px;color:#e7c8d8}
+.wa{position:fixed;right:15px;bottom:15px;z-index:25;background:#20c968;color:white;padding:13px 17px;border-radius:30px;font-size:13px;font-weight:850;box-shadow:0 8px 22px #0003}
+#ov{display:none;position:fixed;inset:0;background:#16000dcc;z-index:40;overflow:auto;padding:15px}#box{background:white;border-radius:19px;max-width:470px;margin:20px auto;padding:21px;position:relative;box-shadow:0 20px 70px #0004}#box img{width:100%;max-height:230px;object-fit:contain;background:#fbf3f7;border-radius:12px}
+.x{position:absolute;right:12px;top:8px;width:32px;height:32px;border-radius:50%;background:#f8e8ef;color:var(--b);font-size:22px}.modal-title{font:700 23px Georgia;color:var(--b);margin:5px 35px 14px 0}
+.cartrow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:50%;background:#f9e7ef;color:var(--b);font-weight:900}
+.total{display:flex;justify-content:space-between;padding:15px 0;color:var(--b);font-weight:900}.full{width:100%;margin-top:9px;padding:13px}
+#toast{display:none;position:fixed;z-index:60;bottom:78px;left:50%;transform:translateX(-50%);background:#25121d;color:white;padding:11px 17px;border-radius:25px;font-size:12px;max-width:90%;text-align:center}
+@media(max-width:680px){.links{display:none}.hero{width:94%;border-radius:20px}.trust{gap:7px}.trust div{font-size:10px;padding:12px 4px}.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:8px}.media img,.placeholder{height:140px}.card h3{font-size:12px}.price{font-size:14px}.reviews,.faq{grid-template-columns:1fr}.logo h1{font-size:16px}.mark{width:38px;height:38px}.cartbtn{padding:10px 12px;font-size:12px}}
+
+/* --- KALYCHA : finition premium --- */
+:root{--gold:#d8b56d;--soft:#fff9fc;--shadow:0 16px 38px rgba(72,12,45,.09)}
+body{background:linear-gradient(180deg,#fffafd 0%,#fff7fa 42%,#fff 100%)}
+.top{letter-spacing:.25px;background:linear-gradient(90deg,#3f0829,#741044,#3f0829)}
+header{border-bottom:1px solid #f4e5ec}.nav{padding-top:14px;padding-bottom:14px}
+.mark{background:linear-gradient(145deg,#fff,#f9e8f0);border-color:var(--gold);box-shadow:0 5px 14px #6d0f4512}
+.logo h1{letter-spacing:.3px}.logo small{letter-spacing:2px}
+.cartbtn{box-shadow:0 7px 18px #6d0f4526;transition:.2s}
+.cartbtn:hover,.primary:hover,.full:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.hero{min-height:330px;display:flex;align-items:center;background:radial-gradient(ellipse at 82% 18%,#d85c91 0%,transparent 30%),radial-gradient(ellipse at 90% 100%,#a52d69 0%,transparent 35%),linear-gradient(118deg,#350720 0%,#6d0f45 55%,#a51d5c 100%);border:1px solid #ffffff20}
+.hero:before{content:"K";position:absolute;right:8%;top:50%;transform:translateY(-52%);font:italic 330px/1 Georgia;color:#ffffff0b;pointer-events:none}
+.hero:after{width:370px;height:370px;right:-110px;bottom:-230px;border-color:#d8b56d55;box-shadow:0 0 0 22px #ffffff08,0 0 0 48px #ffffff08,0 0 0 75px #ffffff06}
+.tag{color:#ffe7b0;border-color:#d8b56d88;background:#d8b56d18}
+.hero h2{letter-spacing:-1.2px;text-shadow:0 5px 22px #24001635}.hero p{font-size:15px}
+.hero .primary{box-shadow:0 8px 22px #21001530}
+.trust div{border-radius:17px;box-shadow:var(--shadow);transition:.2s}.trust div:hover{transform:translateY(-3px)}
+.section{margin-top:46px;margin-bottom:46px}.kicker{letter-spacing:2px}
+h2.title{letter-spacing:-.4px}.toolbar{margin-top:22px}
+.search input,.toolbar select{border-radius:14px;padding-top:13px;padding-bottom:13px;box-shadow:0 4px 15px #6d0f4508}
+.filter{padding:10px 17px;transition:.2s}.filter:hover{border-color:var(--gold);transform:translateY(-1px)}
+.filter.active{background:linear-gradient(110deg,#520a35,#a31b5b);box-shadow:0 6px 15px #6d0f4525}
+.grid{gap:18px}.card{padding:11px;border-radius:20px;border-color:#f0dce6;box-shadow:0 8px 24px #6d0f450c;overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:0 17px 36px #6d0f451c;border-color:#e8c4d5}
+.media{border-radius:15px;background:linear-gradient(145deg,#fff9fc,#f8edf3)}
+.media img,.placeholder{height:190px;transition:transform .35s ease}.card:hover .media img{transform:scale(1.045)}
+.badge{background:#f5dfaa;color:#583b0d;box-shadow:0 3px 10px #00000010;letter-spacing:.5px}
+.card h3{font-size:14px;margin-top:12px}.detail{font-size:11px}
+.price{color:#771044}.actions{grid-template-columns:1fr 42px}
+.view{background:linear-gradient(110deg,#510a34,#9e1c59);padding:10px}
+.add{background:#f8e8f0;border:1px solid #efd2df;transition:.2s}.add:hover{background:#6d0f45;color:white}
+.panel{border-radius:20px;padding:23px;background:linear-gradient(110deg,#fff0f6,#fffdf8);border-color:#eed5a4}
+.review,.faq article{border-radius:18px;box-shadow:0 8px 22px #6d0f4509}
+footer{background:radial-gradient(circle at 50% 0%,#741044,#350720 72%)}
+.wa{box-shadow:0 9px 25px #0003;border:1px solid #ffffff45}
+#ov{backdrop-filter:blur(5px);background:#18000edb}
+#box{max-width:510px;border:1px solid #f2dce6;border-radius:24px;padding:23px;box-shadow:0 24px 80px #18000e55}
+#box>img{max-height:260px;border:1px solid #f5e6ed}.x{background:#f8e8f0}
+.cartrow{grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 0}
+.cart-thumb{width:58px;height:58px;border-radius:13px;object-fit:cover;background:#fbf3f7;border:1px solid #f1e1e9}
+.cart-thumb-placeholder{display:grid;place-items:center;font-size:25px;color:#a97891}
+.cart-name{font-weight:800;color:#492039;font-size:13px}.cart-unit{font-size:11px;color:#927d89;margin-top:3px}
+.qty{gap:7px}.qty button{width:30px;height:30px;border:1px solid #efd8e3;background:#fff7fa}
+.total{border-top:1px solid #f0dce6;margin-top:8px;font-size:16px}
+.cart-note{font-size:11px;color:#8b7582;background:#fff7fa;border-radius:12px;padding:11px;margin-top:8px}
+.modal-input{margin-top:10px;border-radius:12px;padding:12px}
+.full{border-radius:13px;box-shadow:0 8px 20px #6d0f4524;transition:.2s}
+@media(max-width:680px){.hero{min-height:320px;padding:35px 7%}.hero:before{font-size:230px;right:0}
+.hero h2{font-size:clamp(34px,9vw,47px)}.grid{gap:11px}.card{border-radius:16px;padding:8px}
+.media img,.placeholder{height:150px}.card h3{font-size:12px}
+.cartrow{grid-template-columns:48px minmax(0,1fr) auto;gap:8px}.cart-thumb{width:48px;height:48px}
+#box{margin:8px auto;padding:18px}}
+
+
+.account-tabs{display:flex;gap:7px;margin:12px 0 15px}.account-tabs button{flex:1;padding:9px;border-radius:10px;background:#f8e8f0;color:#6d0f45;font-weight:800;font-size:12px}.account-tabs button.active{background:#6d0f45;color:white}
+.account-info{background:#fff7fa;border:1px solid #f0dce6;border-radius:12px;padding:13px;margin:10px 0;font-size:12px}
+.order-card{border:1px solid #f0dce6;border-radius:13px;padding:13px;margin:10px 0}.order-card strong{color:#6d0f45}.order-meta{font-size:11px;color:#806b78;margin-top:4px}.status-pill{display:inline-block;border-radius:20px;background:#fff0c9;color:#74500c;padding:5px 9px;font-size:10px;font-weight:800;margin-top:8px}
+@media(max-width:680px){.account-label{display:none}}
+
+.nav-actions{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+.nav-actions .cartbtn{padding:10px 12px;font-size:12px;white-space:nowrap;border-radius:12px}
+.nav-actions .account-btn{background:#f8e8f0;color:#6d0f45;border:1px solid #efd2df}
+.nav-actions .track-btn{background:#fff8e8;color:#68460b;border:1px solid #ead7a6}
+@media(max-width:680px){
+ .nav{gap:6px;padding:9px 3%}
+ .logo{gap:6px;min-width:0}
+ .logo h1{font-size:14px}
+ .logo small{font-size:8px;letter-spacing:.5px}
+ .mark{width:34px;height:34px;font-size:17px}
+ .nav-actions{gap:4px}
+ .nav-actions .cartbtn{font-size:10px;padding:8px 7px;border-radius:10px}
+}
+@media(max-width:390px){
+ .logo small{display:none}
+ .nav-actions .cartbtn{font-size:9px;padding:8px 5px}
+}
+
+
+/* Rotation continue à 360° des photos produits */
+.media img{
+  transform-origin:50% 50%;
+  animation:kalychaProductSpin 14s linear infinite;
+  will-change:transform;
+}
+@keyframes kalychaProductSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.card:hover .media img{animation-duration:6s}
+@media(prefers-reduced-motion:reduce){
+  .media img{animation:none;will-change:auto}
+}
+
+</style>
+</head>
+<body>
+<div class="top">🚚 Livraison partout en Côte d'Ivoire · 💬 Service client : 0595836179</div>
+<header><nav class="nav">
+<a class="logo" href="#"><div class="mark">SK</div><div><h1>Kalycha Boutique</h1><small>PARFUMS &amp; MONTRES</small></div></a>
+<div class="links"><a href="#catalogue">Boutique</a><a href="#promotions">Promotions</a><a href="#avis">Avis</a><a href="#contact">Contact</a></div>
+<div class="nav-actions"><button class="cartbtn account-btn" onclick="showAccount()">♙ Mon compte</button><button class="cartbtn track-btn" onclick="trackMyOrder()">📦 Suivre ma commande</button><button class="cartbtn" onclick="showCart()">🛒 Panier (<span id="n">0</span>)</button></div>
+</nav></header>
+<section class="hero"><div class="hero-in">
+<span class="tag">ÉLÉGANCE · STYLE · RAFFINEMENT</span>
+<h2>Affirmez votre style.<br><em>Révélez votre élégance.</em></h2>
+<p>Découvrez notre sélection de parfums et de montres pour chaque occasion. Trouvez votre signature et commandez facilement depuis la Côte d'Ivoire.</p>
+<div class="hero-actions"><a class="primary" href="#catalogue">Découvrir la boutique →</a><a class="secondary" href="#promotions">Voir les promotions</a></div>
+</div></section>
+<div class="trust"><div><span>🚚</span>Livraison en Côte d'Ivoire</div><div><span>✨</span>Style &amp; élégance</div><div><span>💬</span>Commande WhatsApp</div></div>
+<main>
+<section class="section" id="catalogue">
+<div class="head"><div><div class="kicker">La sélection Kalycha</div><h2 class="title">Trouvez votre coup de cœur</h2></div></div>
+<div class="toolbar"><div class="search"><span>🔎</span><input id="search" type="search" placeholder="Rechercher un parfum, une montre..." oninput="renderAll()"></div>
+<select id="sort" onchange="renderAll()"><option value="recent">Trier : nouveautés d'abord</option><option value="low">Prix croissant</option><option value="high">Prix décroissant</option><option value="az">Nom : A à Z</option></select></div>
+<div class="filters">
+<button class="filter active" onclick="setFilter('tous',this)">Tout voir</button><button class="filter" onclick="setFilter('parfum',this)">🧴 Parfums</button><button class="filter" onclick="setFilter('montre',this)">⌚ Montres</button><button class="filter" onclick="setFilter('homme',this)">Hommes</button><button class="filter" onclick="setFilter('femme',this)">Femmes</button>
+</div>
+<div class="grid" id="g-produits"><div class="empty">Chargement des produits...</div></div>
+<div class="panel"><h3>Une envie particulière ?</h3><p>Parcourez notre sélection ou contactez-nous sur WhatsApp pour obtenir des renseignements sur un article.</p></div>
+</section>
+<section class="section" id="promotions" hidden><div class="head"><div><div class="kicker">Petits prix, grand plaisir</div><h2 class="title">Offres &amp; promotions</h2></div></div><div class="grid" id="g-promotions"></div></section>
+<section class="section" id="nouveautes" hidden><div class="head"><div><div class="kicker">Tout juste ajoutés</div><h2 class="title">Les nouveautés</h2></div></div><div class="grid" id="g-nouveautes"></div></section>
+<section class="section" id="avis"><div class="head"><div><div class="kicker">Votre satisfaction compte</div><h2 class="title">L'expérience Kalycha</h2></div></div>
+<div class="reviews"><article class="review"><div class="stars">★★★★★</div><p>« Une belle présentation et un contact facile pour se renseigner avant de commander. »</p><strong>Cliente Kalycha</strong></article><article class="review"><div class="stars">★★★★★</div><p>« J'aime pouvoir découvrir les articles et envoyer ma commande directement sur WhatsApp. »</p><strong>Client Kalycha</strong></article><article class="review"><div class="stars">★★★★★</div><p>« Une boutique pratique pour trouver un parfum ou une montre à offrir. »</p><strong>Cliente Kalycha</strong></article></div>
+<p style="font-size:10px;color:#927d89;margin-top:9px">Exemples de présentation : remplace ces textes par de vrais avis clients avec leur accord.</p></section>
+<section class="section"><div class="head"><div><div class="kicker">Besoin d'informations ?</div><h2 class="title">Questions fréquentes</h2></div></div>
+<div class="faq"><article><h3>🚚 Où livrez-vous ?</h3><p>Nous recevons les commandes pour une livraison partout en Côte d'Ivoire. Contactez-nous pour les modalités.</p></article><article><h3>💬 Comment commander ?</h3><p>Ajoutez vos articles au panier, renseignez vos coordonnées puis envoyez la commande sur WhatsApp.</p></article><article><h3>💳 Quels paiements ?</h3><p>Le formulaire propose paiement à la livraison, Orange Money, MTN Money et Wave. Confirmez les modalités avec la boutique.</p></article></div></section>
+</main>
+<footer id="contact"><strong>Kalycha Boutique</strong><p>Parfums &amp; Montres · Élégance au quotidien</p><p>Livraison partout en Côte d'Ivoire</p><p style="margin-top:10px">WhatsApp : 0595836179</p><p style="margin-top:18px;font-size:10px">© <span id="year"></span> Kalycha Boutique. Tous droits réservés.</p></footer>
+<a class="wa" id="wa" target="_blank" rel="noopener">💬 Nous contacter</a>
+<div id="ov" onclick="if(event.target===this)closeBox()"><div id="box"></div></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getFirestore,collection,onSnapshot,addDoc,getDocs,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  getIdToken
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyArxIPhATZ07BYUbqPOCvjHcTx8vtzeTYs",
+  authDomain: "sangare-kadi-boutique.firebaseapp.com",
+  projectId: "sangare-kadi-boutique",
+  storageBucket: "sangare-kadi-boutique.firebasestorage.app",
+  messagingSenderId: "68088067288",
+  appId: "1:68088067288:web:d0fa4b8d3d4498765793ad",
+  measurementId: "G-47TEVZEKKE"
+};
+// INITIALISATION EMAILJS
+emailjs.init({
+    publicKey: "q-PaPrtkptxapWevN"
+});
+const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app),NUM="2250595836179", $=s=>document.querySelector(s);
+const money=n=>Number(n||0).toLocaleString("fr-FR")+" FCFA";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let products=[],filter="tous",cart={};try{cart=JSON.parse(localStorage.getItem("cart")||"{}")||{}}catch(e){cart={}}
+$("#year").textContent=new Date().getFullYear();
+let customer=null,accountMode="login";
+onAuthStateChanged(auth,u=>{customer=u||null;const b=document.querySelector(".account-label");if(b)b.textContent=u?"Mon espace":"Mon compte";});
+function accountForm(mode="login",message=""){
+ accountMode=mode;const isLogin=mode==="login";
+ modal(`<div class="kicker">Espace client Kalycha</div><h2 class="modal-title">${isLogin?"Connexion à mon compte":"Créer mon compte"}</h2><p style="font-size:12px;color:#806b78;margin:-7px 0 10px">${isLogin?"Connectez-vous pour retrouver vos commandes.":"Créez votre espace personnel pour suivre vos commandes."}</p><div class="account-tabs"><button class="${isLogin?"active":""}" onclick="accountForm('login')">Connexion</button><button class="${!isLogin?"active":""}" onclick="accountForm('register')">Inscription</button></div>${message?`<div class="account-info">${esc(message)}</div>`:""}${!isLogin?'<input class="modal-input" id="accountName" placeholder="Nom complet">':""}<input class="modal-input" id="accountEmail" type="email" autocomplete="email" placeholder="Adresse e-mail"><input class="modal-input" id="accountPassword" type="password" autocomplete="${isLogin?"current-password":"new-password"}" placeholder="Mot de passe (6 caractères minimum)"><button class="full" onclick="submitAccount()">${isLogin?"Se connecter":"Créer mon compte"}</button><p style="font-size:10px;color:#927d89;margin-top:10px">Vos informations servent à retrouver votre compte et vos commandes.</p>`);
+}
+window.accountForm=accountForm;
+window.trackMyOrder=()=>{if(!customer){accountForm("login","Connectez-vous pour consulter le suivi de vos commandes.");return}loadMyOrders()};
+window.showAccount=async()=>{
+ if(!customer){accountForm("login");return}
+ modal(`<div class="kicker">Espace personnel</div><h2 class="modal-title">Bonjour !</h2><div class="account-info"><b>${esc(customer.email||"Client Kalycha")}</b><br>Votre compte est connecté.</div><button class="full" onclick="loadMyOrders()">📦 Mes commandes</button><button class="full" style="background:#fff;color:#6d0f45;border:1px solid #efd8e3;box-shadow:none" onclick="customerLogout()">Se déconnecter</button>`);
+};
+window.submitAccount=async()=>{
+ const email=$("#accountEmail")?.value.trim(),password=$("#accountPassword")?.value||"";
+ if(!email||password.length<6){toast("Entrez un e-mail et un mot de passe d'au moins 6 caractères.");return}
+ try{if(accountMode==="register"){await createUserWithEmailAndPassword(auth,email,password);toast("Compte créé avec succès !")}else{await signInWithEmailAndPassword(auth,email,password);toast("Connexion réussie !")}showAccount()}
+ catch(e){let msg=e.code==="auth/email-already-in-use"?"Cette adresse e-mail possède déjà un compte.":e.code==="auth/invalid-credential"?"Adresse e-mail ou mot de passe incorrect.":e.code==="auth/weak-password"?"Choisissez un mot de passe plus sécurisé.":e.message;accountForm(accountMode,msg)}
+};
+window.customerLogout=async()=>{await signOut(auth);toast("Vous êtes déconnecté.");accountForm("login")};
+window.loadMyOrders=async()=>{
+ if(!customer){accountForm("login");return}
+ modal('<div class="kicker">Espace client</div><h2 class="modal-title">Mes commandes</h2><div class="empty">Chargement de vos commandes…</div>');
+ try{
+  const snap=await getDocs(query(collection(db,"commandes"),where("userId","==",customer.uid)));
+  const orders=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  const rows=orders.length?orders.map(o=>`<div class="order-card"><strong>Commande #${esc(o.id.slice(-7).toUpperCase())}</strong><div class="order-meta">${o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("fr-FR"):"Date en cours d'enregistrement"} · ${money(o.total)}</div><div class="order-meta">${esc((o.items||[]).map(i=>i.name+" × "+i.quantity).join(", "))}</div><span class="status-pill">${esc(o.status||"Reçue – en attente de confirmation")}</span></div>`).join(""):'<div class="empty">Vous n’avez pas encore de commande enregistrée.</div>';
+  modal(`<div class="kicker">Espace client</div><h2 class="modal-title">Mes commandes</h2>${rows}<button class="full" style="background:#fff;color:#6d0f45;border:1px solid #efd8e3;box-shadow:none" onclick="showAccount()">Retour à mon compte</button>`);
+ }catch(e){modal(`<h2 class="modal-title">Mes commandes</h2><div class="account-info">Impossible de charger vos commandes. Vérifiez les règles Firestore. (${esc(e.message)})</div><button class="full" onclick="showAccount()">Retour</button>`)}
+};
+
+$("#wa").href="https://wa.me/"+NUM+"?text="+encodeURIComponent("Bonjour Kalycha Boutique, je souhaite avoir des renseignements.");
+const cat=p=>norm(p.cat),gender=p=>norm(p.sexe||p.genre||p.cible||"");
+const price=p=>{let a=Number(p.prix)||0,b=Number(p.prixPromo)||0;return b>0&&a>0&&b<a?b:a};
+const promo=p=>p.promo===true||p.enPromo===true||(Number(p.prixPromo)>0&&Number(p.prixPromo)<Number(p.prix));
+const fresh=p=>p.nouveau===true||norm(p.statut)==="nouveau";
+function matches(p){
+ if(filter==="parfum"&&!cat(p).includes("parfum"))return false;
+ if(filter==="montre"&&!cat(p).includes("montre"))return false;
+ if(filter==="homme"&&gender(p)&&!["homme","masculin","mixte","unisexe"].some(x=>gender(p).includes(x)))return false;
+ if(filter==="femme"&&gender(p)&&!["femme","feminin","mixte","unisexe"].some(x=>gender(p).includes(x)))return false;
+ let q=norm($("#search").value.trim());return !q||norm([p.nom,p.detail,p.desc,p.cat,p.marque].join(" ")).includes(q);
+}
+function picture(p){return p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.nom||"Produit")}" loading="lazy">`:`<div class="placeholder">${cat(p).includes("montre")?"⌚":"🧴"}</div>`}
+function card(p){
+ let regular=Number(p.prix)||0,final=price(p),badge=promo(p)?'<span class="badge">PROMOTION</span>':fresh(p)?'<span class="badge">NOUVEAU</span>':"";
+ return `<article class="card"><div class="media">${badge}${picture(p)}</div><h3>${esc(p.nom||"Produit")}</h3><div class="detail">${esc(p.detail||p.marque||"")}</div><div class="prices"><b class="price">${money(final)}</b>${promo(p)&&regular>final?`<span class="old">${money(regular)}</span>`:""}</div><div class="actions"><button class="view" onclick="openProduct('${esc(p.id)}')">Voir le produit</button><button class="add" onclick="addToCart('${esc(p.id)}')" aria-label="Ajouter au panier">+</button></div></article>`;
+}
+function sorted(list){let mode=$("#sort").value;return [...list].sort((a,b)=>mode==="low"?price(a)-price(b):mode==="high"?price(b)-price(a):mode==="az"?String(a.nom||"").localeCompare(String(b.nom||""),"fr"):0)}
+function renderAll(){
+ let visible=sorted(products.filter(matches));$("#g-produits").innerHTML=visible.length?visible.map(card).join(""):'<div class="empty">Aucun produit ne correspond à votre recherche.</div>';
+ let deals=sorted(products.filter(p=>promo(p)&&matches(p)));$("#promotions").hidden=!deals.length;$("#g-promotions").innerHTML=deals.map(card).join("");
+ let news=sorted(products.filter(p=>fresh(p)&&matches(p)));$("#nouveautes").hidden=!news.length;$("#g-nouveautes").innerHTML=news.map(card).join("");
+}
+window.setFilter=(v,btn)=>{filter=v;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderAll()};
+onSnapshot(collection(db,"produits"),snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));renderAll()},err=>{console.error("Firestore produits:",err);$("#g-produits").innerHTML=`<div class="empty">Erreur Firebase : ${esc(err.code||err.message||"connexion impossible")}. Vérifiez la configuration et les règles Firestore.</div>`});
+function save(){localStorage.setItem("cart",JSON.stringify(cart));$("#n").textContent=Object.values(cart).reduce((s,x)=>s+(Number(x.q)||0),0)}
+function toast(s){let e=$("#toast");e.textContent=s;e.style.display="block";setTimeout(()=>e.style.display="none",2400)}
+function modal(s){$("#box").innerHTML='<button class="x" onclick="closeBox()">×</button>'+s;$("#ov").style.display="block"}
+window.closeBox=()=>$("#ov").style.display="none";
+window.openProduct=id=>{let p=products.find(x=>x.id===id);if(!p)return;let old=Number(p.prix)||0;modal(`${picture(p)}<h2 class="modal-title">${esc(p.nom)}</h2>${promo(p)&&old>price(p)?`<span class="old">${money(old)}</span>`:""}<b style="display:block;color:#6d0f45;font-size:22px;margin:7px 0">${money(price(p))}</b><p style="font-size:13px;color:#806b78">${esc(p.detail||"")}</p><p style="font-size:13px;margin:8px 0">${esc(p.desc||"")}</p><button class="full" onclick="addToCart('${esc(p.id)}')">🛒 Ajouter au panier</button>`)};
+window.addToCart=id=>{let p=products.find(x=>x.id===id);if(!p)return;cart[id]=cart[id]||{nom:p.nom,prix:price(p),photo:p.photo||"",cat:p.cat||"",q:0};cart[id].nom=p.nom;cart[id].prix=price(p);cart[id].photo=p.photo||cart[id].photo||"";cart[id].cat=p.cat||cart[id].cat||"";cart[id].q++;save();closeBox();toast("✓ Article ajouté au panier")};
+window.changeQty=(id,d)=>{if(!cart[id])return;cart[id].q+=d;if(cart[id].q<=0)delete cart[id];save();showCart()};
+const total=()=>Object.values(cart).reduce((s,x)=>s+(Number(x.prix)||0)*(Number(x.q)||0),0);
+window.showCart=()=>{let entries=Object.entries(cart);if(!entries.length){modal('<div style="text-align:center;padding:15px 0 8px"><div style="font-size:48px;margin-bottom:10px">🛍️</div><h2 class="modal-title" style="margin-right:0">Votre panier</h2><div class="empty">Votre panier est encore vide.<br>Découvrez nos parfums et montres pour commencer.</div><button class="full" onclick="closeBox()">Découvrir la boutique</button></div>');return}
+let rows=entries.map(([id,x])=>{let thumb=x.photo?`<img class="cart-thumb" src="${esc(x.photo)}" alt="${esc(x.nom)}">`:`<div class="cart-thumb cart-thumb-placeholder">${norm(x.cat).includes("montre")?"⌚":"🧴"}</div>`;return `<div class="cartrow">${thumb}<div><div class="cart-name">${esc(x.nom)}</div><div class="cart-unit">${money(x.prix)} / unité</div><div style="font-size:12px;color:#6d0f45;font-weight:800;margin-top:3px">${money(x.prix*x.q)}</div></div><div class="qty"><button aria-label="Diminuer la quantité" onclick="changeQty('${esc(id)}',-1)">−</button><b>${x.q}</b><button aria-label="Augmenter la quantité" onclick="changeQty('${esc(id)}',1)">+</button></div></div>`}).join("");
+let count=entries.reduce((s,[,x])=>s+(Number(x.q)||0),0);
+modal(`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><div class="kicker">Votre sélection</div><h2 class="modal-title" style="margin-bottom:2px">Mon panier</h2><div style="font-size:11px;color:#927d89">${count} article${count>1?"s":""} dans votre panier</div></div><span style="font-size:28px">🛍️</span></div><div style="margin-top:12px">${rows}</div><div class="total"><span>Sous-total</span><span>${money(total())}</span></div><div class="cart-note">🚚 Les frais et modalités de livraison seront confirmés avec la boutique avant validation.</div><button class="full" onclick="checkout()">Passer à la commande →</button><button class="full" style="background:#fff;color:#6d0f45;border:1px solid #efd8e3;box-shadow:none;margin-top:8px" onclick="closeBox()">Continuer mes achats</button>`)};
+window.checkout=()=>{if(!customer){accountForm("login","Connectez-vous ou créez un compte pour enregistrer et suivre votre commande.");return}modal(`<div class="kicker">Dernière étape</div><h2 class="modal-title">Finaliser ma commande</h2><p style="font-size:12px;color:#927d89;margin:-7px 0 10px">Renseignez vos coordonnées pour préparer votre commande WhatsApp.</p><input class="modal-input" id="clientName" placeholder="Nom complet"><input class="modal-input" id="clientPhone" type="tel" placeholder="Téléphone"><input class="modal-input" id="clientCity" placeholder="Ville / quartier"><input class="modal-input" id="clientAddress" placeholder="Adresse de livraison (facultatif)"><select class="modal-input" id="payment"><option>Paiement à la livraison</option><option>Orange Money</option><option>MTN Money</option><option>Wave</option></select><button class="full" onclick="sendOrder()">Envoyer sur WhatsApp</button>`)};
+window.sendOrder=async()=>{
+ let val=id=>$("#"+id).value.trim();
+ if(!val("clientName")||!val("clientPhone")||!val("clientCity")){toast("Indiquez votre nom, téléphone et ville.");return}
+ if(!customer){accountForm("login","Connectez-vous pour enregistrer votre commande.");return}
+ if(!Object.keys(cart).length){toast("Panier vide");return}
+ const items=Object.entries(cart).map(([productId,x])=>({
+  productId:productId,
+  name:x.nom,
+  unitPrice:Number(x.prix)||0,
+  quantity:Number(x.q)||0,
+  lineTotal:(Number(x.prix)||0)*(Number(x.q)||0)
+}));
+ const amount=total();
+ const order={userId:customer.uid,customerEmail:customer.email||"",customerName:val("clientName"),phone:val("clientPhone"),city:val("clientCity"),address:val("clientAddress"),payment:val("payment"),items,total:amount,status:"Reçue – en attente de confirmation",createdAt:serverTimestamp()};
+ try { 
+     const token = await getIdToken(customer);
+
+const response = await fetch(
+  "/.netlify/functions/create-order",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    },
+    body: JSON.stringify({
+      customerName: order.customerName,
+      phone: order.phone,
+      city: order.city,
+      address: order.address,
+      payment: order.payment,
+      items: items
+    })
+  }
+);
+
+const result = await response.json();
+
+if (!response.ok) {
+  throw new Error(result.error || "Erreur lors de la commande");
+}
+
+order.total = result.total;
+order.orderId = result.orderId;// ENVOI DES EMAILS KALYCHA BOUTIQUE
+console.log("Commande enregistrée, préparation des emails...");try {
+    await emailjs.send(
+        "service_wkvgy1q",
+        "template_ya95zc9",
+        {
+            customerName: order.customerName,
+            customerEmail: order.customerEmail,
+            phone: order.phone,
+            items_text: JSON.stringify(order.items),
+            payment: order.payment,
+            total: order.total
+        }
+    );
+    console.log("Email administrateur envoyé !");
+} catch (error) {
+    console.error("Erreur email administrateur :", error);
+}try {
+    await emailjs.send(
+        "service_wkvgy1q",
+        "template_o8mjjy9",
+        {
+            email: order.customerEmail,
+            name: order.customerName,
+            order_id: Date.now().toString(),
+            price: order.total,
+            units: order.items.length
+        }
+    );
+
+    console.log("Email de confirmation envoyé au client !");
+} catch (error) {
+    console.error("Erreur email client :", error);
+}}
+ catch(e){toast("Commande non enregistrée : vérifiez les règles Firestore.");console.error(e);return}
+ let lines=Object.values(cart).map(x=>`• ${x.nom} x${x.q} = ${money(x.prix*x.q)}`).join("\n");
+ let msg=`🛍️ *COMMANDE – Kalycha Boutique*\n\n${lines}\n\n*Total : ${money(amount)}*\n\n👤 ${val("clientName")}\n📞 ${val("clientPhone")}\n📍 ${val("clientCity")}\n🏠 ${val("clientAddress")||"Non précisée"}\n💳 ${val("payment")}`;
+ let url="https://wa.me/"+NUM+"?text="+encodeURIComponent(msg);
+ window.open(url,"_blank","noopener");cart={};save();closeBox();toast("Commande enregistrée ! Vous pouvez l'envoyer sur WhatsApp.");
+};
+save();
+</script>
+</body></html>
