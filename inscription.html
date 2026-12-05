@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d0f45">
+  <title>Inscription | Kalycha Boutique</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #310820, #6d0f45, #210615);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 15px;
+      color: white;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      background: #fffafc;
+      color: #321020;
+      border-radius: 22px;
+      padding: 32px 25px;
+      box-shadow: 0 15px 50px #16000d80;
+    }
+
+    .logo {
+      width: 65px;
+      height: 65px;
+      margin: auto;
+      border-radius: 18px;
+      background: #6d0f45;
+      color: #e6bd65;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      font-weight: bold;
+      border: 2px solid #d4a72c;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 25px;
+      color: #6d0f45;
+    }
+
+    .slogan {
+      text-align: center;
+      color: #b18432;
+      font-style: italic;
+      margin: 10px 0;
+    }
+
+    .description {
+      text-align: center;
+      color: #725b68;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 7px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e4cbd8;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+      background: white;
+    }
+
+    input:focus {
+      border-color: #6d0f45;
+      box-shadow: 0 0 0 2px #6d0f4520;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 23px;
+      border: none;
+      border-radius: 10px;
+      background: #6d0f45;
+      color: #e6bd65;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+    }
+
+    .login {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .login a {
+      color: #6d0f45;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    #message {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="logo">KB</div>
+
+    <h1>Bienvenue chez Kalycha Boutique</h1>
+    <p class="slogan">L'élégance commence ici.</p>
+
+    <p class="description">
+      Découvrez un univers de parfums raffinés
+      et de montres de prestige.
+      Créez votre compte pour accéder à notre boutique.
+    </p>
+
+    <form id="registerForm">
+      <label for="name">Nom complet</label>
+      <input id="name" type="text"
+        placeholder="Votre nom complet" required>
+
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email"
+        placeholder="exemple@email.com" required>
+
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password"
+        placeholder="Minimum 6 caractères"
+        minlength="6" required>
+
+      <label for="confirmPassword">Confirmer le mot de passe</label>
+      <input id="confirmPassword" type="password"
+        placeholder="Confirmez votre mot de passe"
+        minlength="6" required>
+
+      <button id="registerButton" type="submit">
+        Créer mon compte
+      </button>
+
+      <p id="message" role="status"></p>
+    </form>
+
+    <p class="login">
+      Déjà membre ?
+      <a href="connexion.html">Se connecter</a>
+    </p>
+  </main>
+
+<script type="module">
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyArxIPhATZ07BYUbqPOCvjHcTx8vtzeTYs",
+  authDomain: "sangare-kadi-boutique.firebaseapp.com",
+  projectId: "sangare-kadi-boutique",
+  storageBucket: "sangare-kadi-boutique.firebasestorage.app",
+  messagingSenderId: "68088067288",
+  appId: "1:68088067288:web:d0fa4b8d3d4498765793ad",
+  measurementId: "G-47TEVZEKKE"
+};
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const form = document.getElementById("registerForm");
+  const message = document.getElementById("message");
+  const button = document.getElementById("registerButton");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword =
+      document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+      message.style.color = "red";
+      message.textContent = "Les mots de passe ne correspondent pas.";
+      return;
+    }
+
+    try {
+      button.disabled = true;
+      button.textContent = "Création du compte...";
+      message.textContent = "";
+
+      const result = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      await updateProfile(result.user, {
+        displayName: name
+      });
+
+      message.style.color = "green";
+      message.textContent = "Compte créé avec succès !";
+
+      window.location.href = "index.html";
+
+    } catch (error) {
+      message.style.color = "red";
+
+      if (error.code === "auth/email-already-in-use") {
+        message.textContent = "Cette adresse e-mail possède déjà un compte.";
+      } else if (error.code === "auth/weak-password") {
+        message.textContent = "Choisissez un mot de passe plus sécurisé.";
+      } else if (error.code === "auth/invalid-email") {
+        message.textContent = "Adresse e-mail invalide.";
+      } else {
+        message.textContent = "Erreur : " + error.message;
+      }
+
+      button.disabled = false;
+      button.textContent = "Créer mon compte";
+    }
+  });
+</script>
+</body>
+</html>
+
+  
